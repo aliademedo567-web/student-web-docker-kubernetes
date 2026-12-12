@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-web-deployment
+  labels:
+    app: student-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: student-web
+  template:
+    metadata:
+      labels:
+        app: student-web
+    spec:
+      containers:
+        - name: student-web-container
+          # Replace YOUR_DOCKERHUB_USERNAME with your Docker Hub username
+          image: aliadel1a/student-web:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
